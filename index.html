@@ -116,7 +116,8 @@ section{padding-block:clamp(56px,8vw,88px);display:grid;gap:36px;scroll-margin-t
 .shots{display:flex;gap:12px}
 .shots img{width:150px;min-width:0;height:auto;aspect-ratio:390/844;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 28px -14px rgba(26,31,43,.45);background:#111}
 .shots img+img{margin-top:28px}
-@media (max-width:760px){.proj.split{grid-template-columns:minmax(0,1fr)}.shots{justify-content:center}.shots img{width:auto;flex:0 1 150px}}
+.shots.land img{width:430px;aspect-ratio:1000/586;border-radius:12px}
+@media (max-width:760px){.proj.split{grid-template-columns:minmax(0,1fr)}.shots{justify-content:center}.shots img{width:auto;flex:0 1 150px}.shots.land img{flex:1 1 auto;width:100%}}
 
 /* education */
 .edu-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:18px}
@@ -262,12 +263,36 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
         </div>
         <div class="shots"><img src="justjhoom/home.webp" alt="JustJhoom home screen" width="390" height="844" loading="lazy"><img src="justjhoom/player.webp" alt="JustJhoom now playing screen" width="390" height="844" loading="lazy"></div>
       </article>
+      <article class="proj wide split">
+        <div class="body">
+          <div class="top"><span>Featured · Full-stack · AI</span><span>2026</span></div>
+          <h3>News Trader</h3>
+          <p>A self-hosted platform that reads world news as it breaks and works out which stocks and crypto each story is likely to move. It pulls headlines from a real-time Alpaca stream, RSS feeds and GDELT, has Claude score each one for sentiment and impact, and turns that into live buy and sell signals. It keeps a scored track record of its own calls, runs paper-trading bots (news signal, grid and DCA) on a simulated exchange, and backtests strategies on historical prices.</p>
+          <ul class="tech"><li>TypeScript</li><li>Node.js</li><li>React</li><li>Claude API</li><li>WebSockets</li><li>SQLite</li><li>Vitest</li></ul>
+          <div class="plinks"><a href="https://github.com/SahnavazChoksi/news-trader" target="_blank" rel="noopener">Code ↗</a></div>
+        </div>
+        <div class="shots land"><img src="news-trader/signals.webp" alt="News Trader live signals dashboard" width="1000" height="586" loading="lazy"></div>
+      </article>
+      <article class="proj wide">
+        <div class="top"><span>Featured · Full-stack · Restaurants</span><span>2026</span></div>
+        <h3>Larder</h3>
+        <p>An all-in-one platform for multi-outlet restaurant groups that covers front of house, kitchen, back office and people. It has a tablet POS, a kitchen display with live timers, a waitlist and reservations, online ordering, schedules and a PIN time clock. Every sale flows into stock, recipe costing and labour reports, and it compares what recipes say should have been used with what actually was, to show where food cost leaks. It also does invoice scanning, demand forecasting with smart reorders, menu engineering and an audit log, with Cook, Manager and Owner roles enforced by the API.</p>
+        <ul class="tech"><li>Python</li><li>Django</li><li>Django REST Framework</li><li>React</li><li>Vite</li><li>PostgreSQL</li><li>JWT</li><li>Docker</li></ul>
+        <div class="plinks"><a href="https://github.com/SahnavazChoksi/larder" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
       <article class="proj">
         <div class="top"><span>Full-stack · POS</span><span>2026</span></div>
         <h3>OrderLine</h3>
         <p>A tablet point-of-sale system for restaurants. It has a picture-menu counter, a live kitchen display with auto-printed tickets, cash/card/gift-card payments, customer online ordering, and per-restaurant menu, tax and branding setup.</p>
         <ul class="tech"><li>Node.js</li><li>JavaScript</li><li>Server-Sent Events</li><li>HTML</li><li>CSS</li></ul>
         <div class="plinks"><a href="https://sahnavazchoksi.github.io/restaurant-pos/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/SahnavazChoksi/restaurant-pos" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+      <article class="proj">
+        <div class="top"><span>Full-stack · AI</span><span>2026</span></div>
+        <h3>Chatbot Platform</h3>
+        <p>Create AI chatbots for any number of websites and add each one with a single line of HTML. Each bot has its own look, knowledge, instructions and allowed sites, all managed from an admin page, with streamed replies from Claude, saved conversations and rate limits.</p>
+        <ul class="tech"><li>Node.js</li><li>Claude API</li><li>Shadow DOM</li><li>Docker</li><li>GitHub Actions</li></ul>
+        <div class="plinks"><a href="https://github.com/SahnavazChoksi/chatbot-platform" target="_blank" rel="noopener">Code ↗</a></div>
       </article>
       <article class="proj">
         <div class="top"><span>Full-stack</span><span>2026</span></div>

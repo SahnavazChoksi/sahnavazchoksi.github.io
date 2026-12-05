@@ -32,13 +32,15 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 
 /* nav */
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);background:rgba(251,248,242,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.logo{font-family:var(--display);font-weight:800;font-size:20px;color:var(--fg);text-decoration:none;letter-spacing:-.02em}
+.logo{font-family:var(--display);font-weight:800;font-size:20px;color:var(--fg);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
 .logo span{color:var(--accent)}
 nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
 nav ul a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:999px;transition:color .2s,background .2s}
 nav ul a:hover{color:var(--fg);background:var(--card)}
 @media (max-width:640px){nav ul li.hide-sm{display:none}nav ul a{padding:6px 7px}}
 @media (max-width:440px){nav ul li.hide-xs{display:none}}
+@media (max-width:440px){.logo{font-size:16px}nav ul{flex-wrap:nowrap;gap:0}nav ul a{font-size:13px;padding:6px 5px}}
+@media (max-width:360px){.logo{font-size:14.5px}nav ul a{font-size:12px;padding:6px 3px}}
 @media (pointer:coarse){.bug{width:40px;height:40px}.bug.armor{width:46px;height:46px}.bug.fast,.bug.gold{width:36px;height:36px}}
 
 /* hero */
@@ -107,6 +109,14 @@ section{padding-block:clamp(56px,8vw,88px);display:grid;gap:36px;scroll-margin-t
 .plinks{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:600}
 .plinks a{text-decoration:none}
 .plinks a:hover{text-decoration:underline;text-underline-offset:3px}
+.proj.split{grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center}
+.proj.split .body{display:grid;gap:12px;align-content:start;min-width:0}
+.proj .ttl{display:flex;align-items:center;gap:12px}
+.proj .ttl img{width:44px;height:44px;border-radius:12px;flex:none}
+.shots{display:flex;gap:12px}
+.shots img{width:150px;min-width:0;height:auto;aspect-ratio:390/844;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 28px -14px rgba(26,31,43,.45);background:#111}
+.shots img+img{margin-top:28px}
+@media (max-width:760px){.proj.split{grid-template-columns:minmax(0,1fr)}.shots{justify-content:center}.shots img{width:auto;flex:0 1 150px}}
 
 /* education */
 .edu-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:18px}
@@ -170,7 +180,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 
 <div class="wrap">
   <nav>
-    <a class="logo" href="#home">SC<span>.</span></a>
+    <a class="logo" href="#home">Sahnavaz Choksi<span>.</span></a>
     <ul>
       <li class="hide-sm"><a href="#home">Home</a></li>
       <li class="hide-sm"><a href="#skills">Skills</a></li>
@@ -241,6 +251,16 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
         <p>A free study tool that solves 326 physics, chemistry, maths and biology formulas for any unknown, shows every step with unit conversions, and animates each concept from the numbers a student types in. It also has 29 step-by-step tools, including matrices, linear programming, Punnett squares and ray diagrams. It runs on a math engine I wrote from scratch to parse, rearrange and differentiate equations.</p>
         <ul class="tech"><li>JavaScript</li><li>HTML Canvas</li><li>Custom math engine</li><li>CSS</li><li>Responsive</li></ul>
         <div class="plinks"><a href="https://formulalab.pages.dev" target="_blank" rel="noopener">Live site ↗</a></div>
+      </article>
+      <article class="proj wide split">
+        <div class="body">
+          <div class="top"><span>Featured · Music app · Android</span><span>2026</span></div>
+          <div class="ttl"><img src="justjhoom/logo.svg" alt="JustJhoom logo" width="44" height="44"><h3>JustJhoom</h3></div>
+          <p>A music player you can install from the browser or as an Android app. It ships with 24 free CC0 songs and automatically finds the music already on your phone. It plays offline and in the background with lock-screen controls, looks up cover art on its own, and lets you edit song info that gets written into the files, with undo. It also makes Instagram-story share cards and has themes, playlists and a sleep timer.</p>
+          <ul class="tech"><li>JavaScript</li><li>PWA</li><li>Service Worker</li><li>Capacitor</li><li>Java (Android)</li><li>MediaStore</li><li>GitHub Actions</li></ul>
+          <div class="plinks"><a href="https://sahnavazchoksi.github.io/Music-Player/" target="_blank" rel="noopener">Live app ↗</a><a href="https://github.com/SahnavazChoksi/Music-Player/releases/latest/download/JustJhoom.apk" rel="noopener">Android APK ↓</a><a href="https://github.com/SahnavazChoksi/Music-Player" target="_blank" rel="noopener">Code ↗</a></div>
+        </div>
+        <div class="shots"><img src="justjhoom/home.webp" alt="JustJhoom home screen" width="390" height="844" loading="lazy"><img src="justjhoom/player.webp" alt="JustJhoom now playing screen" width="390" height="844" loading="lazy"></div>
       </article>
       <article class="proj">
         <div class="top"><span>Full-stack · POS</span><span>2026</span></div>
